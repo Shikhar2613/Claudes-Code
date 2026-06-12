@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TEDx Southlake</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="logo">
+        <span class="ted">TED</span><span class="x">x</span><span class="city">Southlake</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#theme">Theme</a></li>
+        <li><a href="#apply">Apply</a></li>
+        <li><a href="#event">Event</a></li>
+        <li><a href="#apply" class="nav-cta">Apply Now</a></li>
+      </ul>
+      <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <ul class="mobile-menu" id="mobileMenu">
+      <li><a href="#about" onclick="toggleMenu()">About</a></li>
+      <li><a href="#theme" onclick="toggleMenu()">Theme</a></li>
+      <li><a href="#apply" onclick="toggleMenu()">Apply</a></li>
+      <li><a href="#event" onclick="toggleMenu()">Event</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO / RED BANNER -->
+  <header class="hero">
+    <div class="hero-content">
+      <div class="tedx-logo-large">
+        <div class="tedx-wordmark">
+          <span class="wm-ted">TED</span><span class="wm-x">x</span>
+        </div>
+        <div class="tedx-city-name">Southlake</div>
+      </div>
+      <p class="hero-tagline">Ideas Worth Spreading</p>
+      <p class="hero-sub">An independently organized TED event</p>
+      <div class="hero-actions">
+        <a href="#apply" class="btn-primary">Apply to Speak</a>
+        <a href="#theme" class="btn-secondary">This Year's Theme</a>
+      </div>
+    </div>
+    <div class="hero-wave">
+      <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#fff"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <h2 class="section-title">About TEDx<span class="red">Southlake</span></h2>
+      <p class="section-desc">
+        TEDxSouthlake is an independently organized TED event that brings together curious minds, bold thinkers, and passionate speakers from our community and beyond. In the spirit of TED's mission — <em>ideas worth spreading</em> — we curate talks that challenge assumptions, spark dialogue, and inspire action.
+      </p>
+      <div class="about-cards">
+        <div class="about-card">
+          <div class="card-icon">🎤</div>
+          <h3>World-Class Speakers</h3>
+          <p>Local and global thought leaders sharing ideas that matter.</p>
+        </div>
+        <div class="about-card">
+          <div class="card-icon">💡</div>
+          <h3>Bold Ideas</h3>
+          <p>Talks spanning science, art, technology, culture, and more.</p>
+        </div>
+        <div class="about-card">
+          <div class="card-icon">🤝</div>
+          <h3>Community First</h3>
+          <p>Built by Southlake, for Southlake — and the world.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THEME -->
+  <section class="theme" id="theme">
+    <div class="container">
+      <div class="theme-inner">
+        <div class="theme-text">
+          <p class="theme-label">2025 Theme</p>
+          <h2 class="theme-title">Uncharted</h2>
+          <p class="theme-desc">
+            The world's most transformative moments began in unmapped territory.
+            <strong>Uncharted</strong> explores the courage to venture beyond the known — in science,
+            in society, in the self. What frontiers are waiting for you to cross?
+          </p>
+          <a href="#apply" class="btn-primary">Apply to Speak on This Theme</a>
+        </div>
+        <div class="theme-visual">
+          <div class="theme-graphic">
+            <div class="compass">
+              <div class="compass-ring"></div>
+              <div class="compass-needle"></div>
+              <div class="compass-center"></div>
+            </div>
+            <p class="theme-quote">"The most dangerous phrase in any language is <em>'We've always done it this way.'</em>"</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLY TO SPEAK -->
+  <section class="apply" id="apply">
+    <div class="container">
+      <h2 class="section-title">Apply to <span class="red">Speak</span></h2>
+      <p class="section-desc">Have an idea worth spreading? We want to hear from you. Applications are open for our 2025 event. All backgrounds and disciplines welcome.</p>
+
+      <form class="apply-form" id="applyForm" onsubmit="submitForm(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name <span class="req">*</span></label>
+            <input type="text" id="firstName" name="firstName" placeholder="Jane" required />
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name <span class="req">*</span></label>
+            <input type="text" id="lastName" name="lastName" placeholder="Doe" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email Address <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="occupation">Occupation / Title <span class="req">*</span></label>
+          <input type="text" id="occupation" name="occupation" placeholder="e.g. Researcher, Entrepreneur, Artist" required />
+        </div>
+
+        <div class="form-group">
+          <label for="talkTitle">Proposed Talk Title <span class="req">*</span></label>
+          <input type="text" id="talkTitle" name="talkTitle" placeholder="What is your talk about?" required />
+        </div>
+
+        <div class="form-group">
+          <label for="talkSummary">Talk Summary <span class="req">*</span></label>
+          <textarea id="talkSummary" name="talkSummary" rows="5" placeholder="Describe your idea in 200–400 words. What will the audience learn? Why does it matter? How does it connect to this year's theme 'Uncharted'?" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="theme">How does your talk connect to the theme "Uncharted"? <span class="req">*</span></label>
+          <textarea id="themeConnection" name="themeConnection" rows="3" placeholder="Briefly explain the connection..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="videoUrl">Link to a Speaking Sample (optional)</label>
+          <input type="url" id="videoUrl" name="videoUrl" placeholder="https://youtube.com/..." />
+        </div>
+
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="terms" name="terms" required />
+            <span>I agree to the <a href="#" class="link-red">speaker guidelines</a> and understand that TEDxSouthlake is a volunteer-run, non-profit event. <span class="req">*</span></span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn-primary btn-submit">Submit Application</button>
+      </form>
+
+      <div class="form-success" id="formSuccess">
+        <div class="success-icon">✓</div>
+        <h3>Application Received!</h3>
+        <p>Thank you for applying to speak at TEDxSouthlake 2025. We'll review your submission and be in touch within 3–4 weeks.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENT DATE & LOCATION -->
+  <section class="event" id="event">
+    <div class="container">
+      <h2 class="section-title">Date &amp; <span class="red">Location</span></h2>
+
+      <div class="event-inner">
+        <div class="event-details">
+          <div class="event-detail-item">
+            <div class="event-icon">📅</div>
+            <div>
+              <h3>Date</h3>
+              <p>Saturday, October 18, 2025</p>
+              <p class="muted">Doors open at 9:00 AM · Program begins at 10:00 AM</p>
+            </div>
+          </div>
+          <div class="event-detail-item">
+            <div class="event-icon">📍</div>
+            <div>
+              <h3>Venue</h3>
+              <p>Southlake Town Square</p>
+              <p class="muted">1256 Main St, Southlake, TX 76092</p>
+            </div>
+          </div>
+          <div class="event-detail-item">
+            <div class="event-icon">🎟️</div>
+            <div>
+              <h3>Tickets</h3>
+              <p>Limited seating available</p>
+              <p class="muted">Registration opens August 2025</p>
+            </div>
+          </div>
+          <a href="https://maps.google.com/?q=Southlake+Town+Square,+1256+Main+St,+Southlake,+TX+76092" target="_blank" rel="noopener" class="btn-primary btn-directions">Get Directions ↗</a>
+        </div>
+
+        <div class="map-wrapper">
+          <iframe
+            title="TEDxSouthlake Venue Map"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3348.284!2d-97.1381!3d32.9401!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x864dd6e3ae47d28f%3A0x2b0c8f10e0fde5d0!2sSouthlake%20Town%20Square!5e0!3m2!1sen!2sus!4v1718000000000!5m2!1sen!2sus"
+            width="100%"
+            height="420"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-logo">
+        <span class="ted">TED</span><span class="x">x</span><span class="city">Southlake</span>
+      </div>
+      <p class="footer-note">
+        This independent TEDx event is operated under license from TED.<br/>
+        TEDx events are not affiliated with, endorsed by, or sponsored by TED.
+      </p>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#theme">Theme</a>
+        <a href="#apply">Apply</a>
+        <a href="#event">Event</a>
+        <a href="mailto:hello@tedxsouthlake.com">Contact</a>
+      </div>
+      <p class="footer-copy">© 2025 TEDxSouthlake. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
